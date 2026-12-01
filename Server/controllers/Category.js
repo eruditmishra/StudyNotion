@@ -18,9 +18,10 @@ exports.createCategory = async (req, res) => {
       message: "Categorys Created Successfully",
     });
   } catch (error) {
+    console.error("createCategory error:", error);
     return res.status(500).json({
-      success: true,
-      message: error.message,
+      success: false,
+      message: "Internal server error",
     });
   }
 };
@@ -36,9 +37,10 @@ exports.showAllCategories = async (req, res) => {
       data: allCategorys,
     });
   } catch (error) {
+    console.error("showAllCategories error:", error);
     return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "Internal server error",
     });
   }
 };
@@ -92,10 +94,10 @@ exports.categoryPageDetails = async (req, res) => {
       mostSellingCourses: mostSellingCourses,
     });
   } catch (error) {
+    console.error("categoryPageDetails error:", error);
     return res.status(500).json({
       success: false,
       message: "Internal server error",
-      error: error.message,
     });
   }
 };
