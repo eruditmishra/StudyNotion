@@ -115,7 +115,6 @@ exports.createCourse = async (req, res) => {
     res.status(500).json({
       success: false,
       message: "Failed to create course",
-      error: error.message,
     });
   }
 };
@@ -144,7 +143,6 @@ exports.getAllCourses = async (req, res) => {
     return res.status(404).json({
       success: false,
       message: `Can't Fetch Course Data`,
-      error: error.message,
     });
   }
 };
@@ -189,7 +187,7 @@ exports.getCourseDetails = async (req, res) => {
     console.log(error);
     return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "An error occurred while fetching course details",
     });
   }
 };
