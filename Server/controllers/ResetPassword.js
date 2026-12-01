@@ -39,8 +39,8 @@ exports.resetPasswordToken = async (req, res) => {
         "Email Sent Successfully, Please Check Your Email to Continue Further",
     });
   } catch (error) {
+    console.error("Error in resetPasswordToken:", error);
     return res.json({
-      error: error.message,
       success: false,
       message: `Some Error in Sending the Reset Message`,
     });
@@ -81,8 +81,8 @@ exports.resetPassword = async (req, res) => {
       message: `Password Reset Successful`,
     });
   } catch (error) {
+    console.error("Error in resetPassword:", error);
     return res.json({
-      error: error.message,
       success: false,
       message: `Some Error in Updating the Password`,
     });

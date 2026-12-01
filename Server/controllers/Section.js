@@ -42,11 +42,11 @@ exports.createSection = async (req, res) => {
       updatedCourse,
     });
   } catch (error) {
-    // Handle errors
+    // Handle errors — log internally but do not expose error details to the client
+    console.error("Error creating section:", error);
     res.status(500).json({
       success: false,
       message: "Internal server error",
-      error: error.message,
     });
   }
 };

@@ -28,7 +28,7 @@ exports.updateProfile = async (req, res) => {
     console.log(error);
     return res.status(500).json({
       success: false,
-      error: error.message,
+      error: "An internal server error occurred.",
     });
   }
 };
@@ -79,9 +79,10 @@ exports.getAllUserDetails = async (req, res) => {
       data: userDetails,
     });
   } catch (error) {
+    console.log(error);
     return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "An internal server error occurred.",
     });
   }
 };
@@ -108,9 +109,10 @@ exports.updateDisplayPicture = async (req, res) => {
       data: updatedProfile,
     });
   } catch (error) {
+    console.log(error);
     return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "An internal server error occurred.",
     });
   }
 };
@@ -134,9 +136,10 @@ exports.getEnrolledCourses = async (req, res) => {
       data: userDetails.courses,
     });
   } catch (error) {
+    console.log(error);
     return res.status(500).json({
       success: false,
-      message: error.message,
+      message: "An internal server error occurred.",
     });
   }
 };
