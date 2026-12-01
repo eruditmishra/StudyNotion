@@ -221,7 +221,7 @@ exports.sendotp = async (req, res) => {
     });
   } catch (error) {
     console.log(error.message);
-    return res.status(500).json({ success: false, error: error.message });
+    return res.status(500).json({ success: false, error: "Failed to send OTP. Please try again." });
   }
 };
 
@@ -279,7 +279,6 @@ exports.changePassword = async (req, res) => {
       return res.status(500).json({
         success: false,
         message: "Error occurred while sending email",
-        error: error.message,
       });
     }
 
@@ -293,7 +292,6 @@ exports.changePassword = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Error occurred while updating password",
-      error: error.message,
     });
   }
 };
